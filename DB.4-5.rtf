@@ -1,0 +1,374 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fnil\fcharset0 Menlo-Regular;\f1\fnil\fcharset0 Menlo-Bold;}
+{\colortbl;\red255\green255\blue255;\red0\green0\blue0;\red86\green32\blue244;\red170\green171\blue37;
+\red29\green226\blue223;\red50\green244\blue241;\red255\green255\blue255;}
+{\*\expandedcolortbl;;\csgray\c0;\cssrgb\c41681\c25958\c96648;\cssrgb\c72331\c71682\c18599;
+\cssrgb\c0\c90000\c90000;\cssrgb\c19572\c95778\c95688;\csgray\c100000;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww12340\viewh8400\viewkind0
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\pardirnatural\partightenfactor0
+
+\f0\fs22 \cf2 \CocoaLigature0 Last login: Fri Jan  2 17:43:03 on ttys000\
+shoaiburrehmankhan@Mac ~ % docker volume create mysqld-vol\
+mysqld-vol\
+shoaiburrehmankhan@Mac ~ % docker volume ls\
+DRIVER    VOLUME NAME\
+local     60d50fafbe7bfc7e61d0620f3d853cbe260e376ca3785f8efd6183e66de7fd07\
+local     ab4be2f8b4569336ba98a9152c347efc79e41595cf7066f4959b8d06e09579c5\
+local     af18c7c01f8e916e4a9855599fe24957e51c784e98bd213ac99e2155edc6c783\
+local     mysqld-vol\
+shoaiburrehmankhan@Mac ~ % cd Desktop\
+shoaiburrehmankhan@Mac Desktop % cd "DB Task"\
+shoaiburrehmankhan@Mac DB Task % docker build -t freerider-mysqld-img:1.0 --no-cache .\
+[+] Building 0.0s (1/1) FINISHED                           docker:desktop-linux\
+\cf3  => [internal] load build definition from Dockerfile                       0.0s\cf2 \
+\cf3  => => transferring dockerfile: 2B                                         0.0s\cf2 \
+ERROR: failed to build: failed to solve: failed to read dockerfile: open Dockerfile: no such file or directory\
+shoaiburrehmankhan@Mac DB Task % ls -la\
+total 48\
+drwxr-xr-x   7 shoaiburrehmankhan  staff   224 Jan  2 20:01 .\
+drwx------+ 17 shoaiburrehmankhan  staff   544 Jan  2 19:59 ..\
+-rw-r--r--@  1 shoaiburrehmankhan  staff  6148 Jan  2 20:01 .DS_Store\
+-rw-r--r--@  1 shoaiburrehmankhan  staff   979 Jan  2 19:59 Dockerfile.rtf\
+-rw-r--r--@  1 shoaiburrehmankhan  staff   145 Jan  2 20:00 init_freerider_access.sql\
+-rw-r--r--@  1 shoaiburrehmankhan  staff   983 Jan  2 20:01 init_freerider_schema.sql\
+-rw-r--r--@  1 shoaiburrehmankhan  staff   229 Jan  2 20:01 sample_data.sql\
+shoaiburrehmankhan@Mac DB Task % cat <<EOF > Dockerfile\
+FROM mysql:8.4\
+ENV MYSQL_ALLOW_EMPTY_PASSWORD="yes"\
+ENV MYSQL_ROOT_PASSWORD=""\
+ARG DB_INIT_FILE=/docker-entrypoint-initdb.d/db_init.sql\
+COPY init_freerider_access.sql /tmp\
+COPY init_freerider_schema.sql /tmp\
+COPY sample_data.sql /tmp\
+RUN cat /tmp/init_freerider_access.sql /tmp/init_freerider_schema.sql >> \\$DB_INIT_FILE\
+EOF\
+shoaiburrehmankhan@Mac DB Task % cat <<EOF > Dockerfile\
+FROM mysql:8.4\
+ENV MYSQL_ALLOW_EMPTY_PASSWORD="yes"\
+ENV MYSQL_ROOT_PASSWORD=""\
+ARG DB_INIT_FILE=/docker-entrypoint-initdb.d/db_init.sql\
+COPY init_freerider_access.sql /tmp\
+COPY init_freerider_schema.sql /tmp\
+COPY sample_data.sql /tmp\
+RUN cat /tmp/init_freerider_access.sql /tmp/init_freerider_schema.sql >> \\$DB_INIT_FILE\
+EOF\
+shoaiburrehmankhan@Mac DB Task % docker build -t freerider-mysqld-img:1.0 --no-cache .\
+[+] Building 0.4s (10/10) FINISHED                         docker:desktop-linux\
+\cf3  => [internal] load build definition from Dockerfile                       0.0s\cf2 \
+\cf3  => => transferring dockerfile: 360B                                       0.0s\cf2 \
+ => WARN: SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for s  0.0s\
+ => WARN: SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for s  0.0s\
+\cf3  => [internal] load metadata for docker.io/library/mysql:8.4               0.0s\cf2 \
+\cf3  => [internal] load .dockerignore                                          0.0s\cf2 \
+\cf3  => => transferring context: 2B                                            0.0s\cf2 \
+\cf3  => [1/5] FROM docker.io/library/mysql:8.4@sha256:1f5b0aca09cfa06d9a7b89b  0.0s\cf2 \
+\cf3  => => resolve docker.io/library/mysql:8.4@sha256:1f5b0aca09cfa06d9a7b89b  0.0s\cf2 \
+\cf3  => [internal] load build context                                          0.0s\cf2 \
+\cf3  => => transferring context: 1.51kB                                        0.0s\cf2 \
+\cf3  => [2/5] COPY init_freerider_access.sql /tmp                              0.0s\cf2 \
+\cf3  => [3/5] COPY init_freerider_schema.sql /tmp                              0.0s\cf2 \
+\cf3  => [4/5] COPY sample_data.sql /tmp                                        0.0s\cf2 \
+\cf3  => [5/5] RUN cat /tmp/init_freerider_access.sql /tmp/init_freerider_sche  0.1s\cf2 \
+\cf3  => exporting to image                                                     0.1s\cf2 \
+\cf3  => => exporting layers                                                    0.0s\cf2 \
+\cf3  => => exporting manifest sha256:006bc9f1bfb729ebef479deb01ec4cd1372b6e5c  0.0s\cf2 \
+\cf3  => => exporting config sha256:cddeccc499a9688f0d93a89338f473c73eac7772b9  0.0s\cf2 \
+\cf3  => => exporting attestation manifest sha256:fbe8cbfc961c678003d3cd28c98b  0.0s\cf2 \
+\cf3  => => exporting manifest list sha256:d6926b43f906a10dc2186e494b16e253aa6  0.0s\cf2 \
+\cf3  => => naming to docker.io/library/freerider-mysqld-img:1.0                0.0s\cf2 \
+\cf3  => => unpacking to docker.io/library/freerider-mysqld-img:1.0             0.0s\cf2 \
+\
+ \cf4 2 warnings found (use docker --debug to expand):\cf2 \
+ - SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ENV "MYSQL_ALLOW_EMPTY_PASSWORD") (line 2)\
+ - SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ENV "MYSQL_ROOT_PASSWORD") (line 3)\
+shoaiburrehmankhan@Mac DB Task % docker image ls freerider-mysqld-img:1.0\
+                                                            
+\f1\b \cb5 i
+\f0\b0 \cb1  \cf6 Info \uc0\u8594  \cf2  \cb5  U \cb1  In Use\
+
+\f1\b IMAGE
+\f0\b0                       
+\f1\b ID
+\f0\b0              
+\f1\b DISK USAGE
+\f0\b0    
+\f1\b CONTENT SIZE
+\f0\b0    
+\f1\b EXTRA
+\f0\b0 \
+
+\f1\b \cf3 freerider-mysqld-img:1.0
+\f0\b0 \cf2    d6926b43f906       1.07GB          228MB        \
+shoaiburrehmankhan@Mac DB Task % docker run --name freerider-mysqld -d \\\
+    -p 3306:3306 \\\
+    -v mysqld-vol:/var/lib/mysql \\\
+    --restart unless-stopped \\\
+    freerider-mysqld-img:1.0\
+1a6f56d178791ac7566903f3fd1b268d4b4b6a41b7668e4294db2f68e0d1dd1e\
+shoaiburrehmankhan@Mac DB Task % docker exec -it freerider-mysqld bash\
+bash-5.1# mysql --user=freerider --password=free.ride\
+mysql: [Warning] Using a password on the command line interface can be insecure.\
+Welcome to the MySQL monitor.  Commands end with ; or \\g.\
+Your MySQL connection id is 8\
+Server version: 8.4.7 MySQL Community Server - GPL\
+\
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.\
+\
+Oracle is a registered trademark of Oracle Corporation and/or its\
+affiliates. Other names may be trademarks of their respective\
+owners.\
+\
+Type 'help;' or '\\h' for help. Type '\\c' to clear the current input statement.\
+\
+mysql> show databases;\
++--------------------+\
+| Database           |\
++--------------------+\
+| FREERIDER_DB       |\
+| information_schema |\
+| performance_schema |\
++--------------------+\
+3 rows in set (0.00 sec)\
+\
+mysql> use FREERIDER_DB;\
+Reading table information for completion of table and column names\
+You can turn off this feature to get a quicker startup with -A\
+\
+Database changed\
+mysql> show tables;\
++------------------------+\
+| Tables_in_FREERIDER_DB |\
++------------------------+\
+| CUSTOMER               |\
+| RESERVATION            |\
+| VEHICLE                |\
++------------------------+\
+3 rows in set (0.00 sec)\
+\
+mysql> select * from CUSTOMER;\
+Empty set (0.00 sec)\
+\
+mysql> quit;\
+Bye\
+bash-5.1# cat /tmp/sample_data.sql\
+USE FREERIDER_DB;\
+INSERT INTO CUSTOMER (ID, NAME, CONTACTS, STATUS) VALUES\
+  (1, 'Meyer, Eric', 'eme22@gmail.com', 'Active'),\
+  (2, 'Sommer, Tina', '030 22458 29425', 'Active'),\
+bash-5.1# cat /tmp/sample_data.sql | mysql --user=freerider --password=free.ride^C\cf7 \cb2 sql | mysql --user=freerider --password=free.ride\cf2 \cb1  \
+bash-5.1# cat /tmp/sample_data.sql | mysql --user=freerider --password=free.ride\
+mysql: [Warning] Using a password on the command line interface can be insecure.\
+bash-5.1# mysql --user=freerider --password=free.ride\
+mysql: [Warning] Using a password on the command line interface can be insecure.\
+Welcome to the MySQL monitor.  Commands end with ; or \\g.\
+Your MySQL connection id is 12\
+Server version: 8.4.7 MySQL Community Server - GPL\
+\
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.\
+\
+Oracle is a registered trademark of Oracle Corporation and/or its\
+affiliates. Other names may be trademarks of their respective\
+owners.\
+\
+Type 'help;' or '\\h' for help. Type '\\c' to clear the current input statement.\
+\
+mysql> use FREERIDER_DB;\
+Reading table information for completion of table and column names\
+You can turn off this feature to get a quicker startup with -A\
+\
+Database changed\
+mysql> select * from CUSTOMER;\
++----+--------------+-----------------+--------+\
+| ID | NAME         | CONTACTS        | STATUS |\
++----+--------------+-----------------+--------+\
+|  1 | Meyer, Eric  | eme22@gmail.com | Active |\
+|  2 | Sommer, Tina | 030 22458 29425 | Active |\
+|  3 | Schulze, Tim | +49 171 2358124 | Active |\
++----+--------------+-----------------+--------+\
+3 rows in set (0.00 sec)\
+\
+mysql> quit;\
+Bye\
+bash-5.1# Step 4: Stop / (Re-) Start the Container\
+\
+Shutting down a database is always initiated by the database server process with the shutdown command (requires root access):\
+\
+Re-login as user root into the database server:\
+\
+bash-5.1# /usr/sbin/mysqld stop     # properly shutdown mysql\
+\
+bash-5.1# mysql --user=root         # or from within the database\
+mysql> shutdown;\
+To restart the container:\
+\
+docker start freerider-mysqld\
+Repeat the query and show customers are still there:\
+\
++----+--------------+-----------------+--------+\
+| ID | NAME         | CONTACT         | STATUS |\
++----+--------------+-----------------+--------+\
+|  1 | Meyer, Eric  | eme22@gmail.com | Active |\
+|  2 | Sommer, Tina | 030 22458 29425 | Active |\
+|  3 | Schulze, Tim | +49 171 2358124 | Active |\
++----+--------------+-----------------+--------+\
+3 rows in set (0.00 sec)\
+Complete the schema in init_freerider_schema.sql for tables VEHICLE and RESERVATION based on the ER-Diagram (remove comments and fill in attributes at the @TODO\cf7 \cb2 5 rows in set (0.00 sec)\cf2 \cb1 ^C\cf7 \cb2 --------+----------+------------+---------------------\cf2 \cb1 \
+bash-5.1# mysql --user=root \
+Welcome to the MySQL monitor.  Commands end with ; or \\g.\
+Your MySQL connection id is 13\
+Server version: 8.4.7 MySQL Community Server - GPL\
+\
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.\
+\
+Oracle is a registered trademark of Oracle Corporation and/or its\
+affiliates. Other names may be trademarks of their respective\
+owners.\
+\
+Type 'help;' or '\\h' for help. Type '\\c' to clear the current input statement.\
+\
+mysql> shutdown;\
+Query OK, 0 rows affected (0.00 sec)\
+\
+mysql> 
+\f1\b \cf7 \cb2 %
+\f0\b0 \cf2 \cb1                                                                         shoaiburrehmankhan@Mac DB Task % docker start freerider-mysqld\
+freerider-mysqld\
+shoaiburrehmankhan@Mac DB Task % docker exec -it freerider-mysqld mysql --user=freerider --password=free.ride -e "USE FREERIDER_DB; SELECT * FROM CUSTOMER;"\
+mysql: [Warning] Using a password on the command line interface can be insecure.\
++----+--------------+-----------------+--------+\
+| ID | NAME         | CONTACTS        | STATUS |\
++----+--------------+-----------------+--------+\
+|  1 | Meyer, Eric  | eme22@gmail.com | Active |\
+|  2 | Sommer, Tina | 030 22458 29425 | Active |\
+|  3 | Schulze, Tim | +49 171 2358124 | Active |\
++----+--------------+-----------------+--------+\
+shoaiburrehmankhan@Mac DB Task % docker exec -it freerider-mysqld mysql --user=freerider --password=free.ride\
+mysql: [Warning] Using a password on the command line interface can be insecure.\
+Welcome to the MySQL monitor.  Commands end with ; or \\g.\
+Your MySQL connection id is 9\
+Server version: 8.4.7 MySQL Community Server - GPL\
+\
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.\
+\
+Oracle is a registered trademark of Oracle Corporation and/or its\
+affiliates. Other names may be trademarks of their respective\
+owners.\
+\
+Type 'help;' or '\\h' for help. Type '\\c' to clear the current input statement.\
+\
+mysql> USE FREERIDER_DB;\
+Reading table information for completion of table and column names\
+You can turn off this feature to get a quicker startup with -A\
+\
+Database changed\
+mysql> SELECT * FROM CUSTOMER;\
++----+--------------+-----------------+--------+\
+| ID | NAME         | CONTACTS        | STATUS |\
++----+--------------+-----------------+--------+\
+|  1 | Meyer, Eric  | eme22@gmail.com | Active |\
+|  2 | Sommer, Tina | 030 22458 29425 | Active |\
+|  3 | Schulze, Tim | +49 171 2358124 | Active |\
++----+--------------+-----------------+--------+\
+3 rows in set (0.00 sec)\
+\
+mysql> quit;\
+Bye\
+shoaiburrehmankhan@Mac DB Task % docker rm -f freerider-mysqld\
+freerider-mysqld\
+shoaiburrehmankhan@Mac DB Task % docker volume create mysqld-vol\
+mysqld-vol\
+shoaiburrehmankhan@Mac DB Task % docker build -t freerider-mysqld-img:1.0 --no-cache .\
+[+] Building 0.3s (10/10) FINISHED                         docker:desktop-linux\
+\cf3  => [internal] load build definition from Dockerfile                       0.0s\cf2 \
+\cf3  => => transferring dockerfile: 360B                                       0.0s\cf2 \
+ => WARN: SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for s  0.0s\
+ => WARN: SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for s  0.0s\
+\cf3  => [internal] load metadata for docker.io/library/mysql:8.4               0.0s\cf2 \
+\cf3  => [internal] load .dockerignore                                          0.0s\cf2 \
+\cf3  => => transferring context: 2B                                            0.0s\cf2 \
+\cf3  => CACHED [1/5] FROM docker.io/library/mysql:8.4@sha256:1f5b0aca09cfa06d  0.0s\cf2 \
+\cf3  => => resolve docker.io/library/mysql:8.4@sha256:1f5b0aca09cfa06d9a7b89b  0.0s\cf2 \
+\cf3  => [internal] load build context                                          0.0s\cf2 \
+\cf3  => => transferring context: 2.22kB                                        0.0s\cf2 \
+\cf3  => [2/5] COPY init_freerider_access.sql /tmp                              0.0s\cf2 \
+\cf3  => [3/5] COPY init_freerider_schema.sql /tmp                              0.0s\cf2 \
+\cf3  => [4/5] COPY sample_data.sql /tmp                                        0.0s\cf2 \
+\cf3  => [5/5] RUN cat /tmp/init_freerider_access.sql /tmp/init_freerider_sche  0.1s\cf2 \
+\cf3  => exporting to image                                                     0.1s\cf2 \
+\cf3  => => exporting layers                                                    0.0s\cf2 \
+\cf3  => => exporting manifest sha256:c336d38dae51798c654b8156b13fd6e5f938baae  0.0s\cf2 \
+\cf3  => => exporting config sha256:2e3dfcec34b68b3ed00df4cd6bc57abceae2e8f507  0.0s\cf2 \
+\cf3  => => exporting attestation manifest sha256:d3a3a40e69dae26e5c1226762713  0.0s\cf2 \
+\cf3  => => exporting manifest list sha256:96ec9fece7e9509662531e28617cf508da0  0.0s\cf2 \
+\cf3  => => naming to docker.io/library/freerider-mysqld-img:1.0                0.0s\cf2 \
+\cf3  => => unpacking to docker.io/library/freerider-mysqld-img:1.0             0.0s\cf2 \
+\
+ \cf4 2 warnings found (use docker --debug to expand):\cf2 \
+ - SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ENV "MYSQL_ALLOW_EMPTY_PASSWORD") (line 2)\
+ - SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ENV "MYSQL_ROOT_PASSWORD") (line 3)\
+shoaiburrehmankhan@Mac DB Task % docker run --name freerider-mysqld -d \\\
+    -p 3306:3306 \\\
+    -v mysqld-vol:/var/lib/mysql \\\
+    --restart unless-stopped \\\
+    freerider-mysqld-img:1.0\
+871f9a2b2c652c9b419a294f0acb9c163407efc5dd106736e4e075971d6d6756\
+shoaiburrehmankhan@Mac DB Task % docker cp sample_data.sql freerider-mysqld:/tmp/sample_data.sql\
+Successfully copied 3.07kB to freerider-mysqld:/tmp/sample_data.sql\
+shoaiburrehmankhan@Mac DB Task % docker exec -it freerider-mysqld bash -c "cat /tmp/sample_data.sql | mysql --user=freerider --password=free.ride"\
+mysql: [Warning] Using a password on the command line interface can be insecure.\
+shoaiburrehmankhan@Mac DB Task % docker exec -it freerider-mysqld mysql --user=freerider --password=free.ride\
+mysql: [Warning] Using a password on the command line interface can be insecure.\
+Welcome to the MySQL monitor.  Commands end with ; or \\g.\
+Your MySQL connection id is 9\
+Server version: 8.4.7 MySQL Community Server - GPL\
+\
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.\
+\
+Oracle is a registered trademark of Oracle Corporation and/or its\
+affiliates. Other names may be trademarks of their respective\
+owners.\
+\
+Type 'help;' or '\\h' for help. Type '\\c' to clear the current input statement.\
+\
+mysql> USE FREERIDER_DB;\
+Reading table information for completion of table and column names\
+You can turn off this feature to get a quicker startup with -A\
+\
+Database changed\
+mysql> SELECT * FROM VEHICLE;\
++------+----------+---------------+-------+----------+----------+----------+\
+| ID   | MAKE     | MODEL         | SEATS | CATEGORY | POWER    | STATUS   |\
++------+----------+---------------+-------+----------+----------+----------+\
+| 1001 | VW       | Golf          |     4 | Sedan    | Gasoline | Active   |\
+| 1002 | VW       | Golf          |     4 | Sedan    | Hybrid   | Active   |\
+| 1200 | VW       | Multivan Life |     8 | Van      | Gasoline | Active   |\
+| 2000 | BMW      | 320d          |     4 | Sedan    | Diesel   | Active   |\
+| 3000 | Mercedes | EQS           |     4 | Sedan    | Electric | Active   |\
+| 6000 | Tesla    | Model 3       |     4 | Sedan    | Electric | Active   |\
+| 6001 | Tesla    | Model S       |     4 | Sedan    | Electric | Serviced |\
++------+----------+---------------+-------+----------+----------+----------+\
+7 rows in set (0.00 sec)\
+\
+mysql> SELECT * FROM RESERVATION;\
++--------+-------------+------------+---------------------+---------------------+----------------+----------------+----------+\
+| ID     | CUSTOMER_ID | VEHICLE_ID | BEGIN               | END                 | PICKUP         | DROPOFF        | STATUS   |\
++--------+-------------+------------+---------------------+---------------------+----------------+----------------+----------+\
+| 145373 |           2 |       6001 | 2022-12-04 20:00:00 | 2022-12-04 23:00:00 | Berlin Wedding | Hamburg        | Inquired |\
+| 201235 |           1 |       1002 | 2022-12-20 10:00:00 | 2022-12-20 20:00:00 | Berlin Wedding | Berlin Wedding | Booked   |\
+| 351682 |           2 |       6000 | 2024-05-30 21:55:10 | 2024-05-30 23:55:10 | Berlin Wedding | Hamburg        | Inquired |\
++--------+-------------+------------+---------------------+---------------------+----------------+----------------+----------+\
+3 rows in set (0.00 sec)\
+\
+mysql> select * from CUSTOMER;\
++----+--------------+-----------------+--------+\
+| ID | NAME         | CONTACTS        | STATUS |\
++----+--------------+-----------------+--------+\
+|  1 | Meyer, Eric  | eme22@gmail.com | Active |\
+|  2 | Sommer, Tina | 030 22458 29425 | Active |\
+|  3 | Schulze, Tim | +49 171 2358124 | Active |\
++----+--------------+-----------------+--------+\
+3 rows in set (0.00 sec)\
+\
+mysql> quit;\
+Bye\
+shoaiburrehmankhan@Mac DB Task % }
