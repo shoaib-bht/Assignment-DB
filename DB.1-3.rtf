@@ -1,0 +1,158 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2822
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fnil\fcharset0 Menlo-Regular;\f1\fnil\fcharset0 Menlo-Bold;}
+{\colortbl;\red255\green255\blue255;\red0\green0\blue0;\red255\green255\blue255;}
+{\*\expandedcolortbl;;\csgray\c0;\csgray\c100000;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx560\tx1120\tx1680\tx2240\tx2800\tx3360\tx3920\tx4480\tx5040\tx5600\tx6160\tx6720\pardirnatural\partightenfactor0
+
+\f0\fs22 \cf2 \CocoaLigature0 Last login: Fri Jan  2 17:38:52 on ttys001\
+shoaiburrehmankhan@Mac ~ % docker run --name mysqld-container -d --rm \\\
+    -e MYSQL_ALLOW_EMPTY_PASSWORD=yes \\\
+    -e MYSQL_ROOT_PASSWORD= \\\
+    -p 3306:3306 \\\
+    mysql:8.4\
+389793d21d92c0d8811c3a0a0c8242128dad76881c0a2637c840ce927c00f665\
+shoaiburrehmankhan@Mac ~ % docker ps\
+CONTAINER ID   IMAGE       COMMAND                  CREATED         STATUS         PORTS                                         NAMES\
+389793d21d92   mysql:8.4   "docker-entrypoint.s\'85"   4 seconds ago   Up 4 seconds   0.0.0.0:3306->3306/tcp, [::]:3306->3306/tcp   mysqld-container\
+shoaiburrehmankhan@Mac ~ % docker top mysqld-container\
+UID                 PID                 PPID                C                   STIME               TTY                 TIME                CMD\
+999                 638                 617                 1                   16:43               ?                   00:00:00            mysqld\
+shoaiburrehmankhan@Mac ~ % docker exec -it mysqld-container bash\
+bash-5.1# whoami\
+root\
+bash-5.1# pwd\
+/\
+bash-5.1# ls -la\
+total 68\
+drwxr-xr-x   1 root root 4096 Jan  2 16:43 .\
+drwxr-xr-x   1 root root 4096 Jan  2 16:43 ..\
+-rwxr-xr-x   1 root root    0 Jan  2 16:43 .dockerenv\
+dr-xr-xr-x   2 root root 4096 Oct 26  2024 afs\
+lrwxrwxrwx   1 root root    7 Oct 26  2024 bin -> usr/bin\
+dr-xr-xr-x   2 root root 4096 Oct 26  2024 boot\
+drwxr-xr-x   5 root root  340 Jan  2 16:43 dev\
+drwxr-xr-x   2 root root 4096 Dec 24 06:11 docker-entrypoint-initdb.d\
+drwxr-xr-x   1 root root 4096 Jan  2 16:43 etc\
+drwxr-xr-x   2 root root 4096 Oct 26  2024 home\
+lrwxrwxrwx   1 root root    7 Oct 26  2024 lib -> usr/lib\
+lrwxrwxrwx   1 root root    9 Oct 26  2024 lib64 -> usr/lib64\
+drwxr-xr-x   2 root root 4096 Oct 26  2024 media\
+drwxr-xr-x   2 root root 4096 Oct 26  2024 mnt\
+drwxr-xr-x   2 root root 4096 Oct 26  2024 opt\
+dr-xr-xr-x 235 root root    0 Jan  2 16:43 proc\
+dr-xr-x---   1 root root 4096 Dec 24 06:12 root\
+drwxr-xr-x   1 root root 4096 Dec 24 06:11 run\
+lrwxrwxrwx   1 root root    8 Oct 26  2024 sbin -> usr/sbin\
+drwxr-xr-x   2 root root 4096 Oct 26  2024 srv\
+dr-xr-xr-x  11 root root    0 Jan  2 16:43 sys\
+drwxrwxrwt   1 root root 4096 Oct 26  2024 tmp\
+drwxr-xr-x   1 root root 4096 Dec 22 20:30 usr\
+drwxr-xr-x   1 root root 4096 Dec 22 20:30 var\
+bash-5.1# mysql --user=root\
+Welcome to the MySQL monitor.  Commands end with ; or \\g.\
+Your MySQL connection id is 8\
+Server version: 8.4.7 MySQL Community Server - GPL\
+\
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.\
+\
+Oracle is a registered trademark of Oracle Corporation and/or its\
+affiliates. Other names may be trademarks of their respective\
+owners.\
+\
+Type 'help;' or '\\h' for help. Type '\\c' to clear the current input statement.\
+\
+mysql> show databases;\
++--------------------+\
+| Database           |\
++--------------------+\
+| information_schema |\
+| mysql              |\
+| performance_schema |\
+| sys                |\
++--------------------+\
+4 rows in set (0.01 sec)\
+\
+mysql> select host, user from mysql.user\
+    -> ;\
++-----------+------------------+\
+| host      | user             |\
++-----------+------------------+\
+| %         | root             |\
+| localhost | mysql.infoschema |\
+| localhost | mysql.session    |\
+| localhost | mysql.sys        |\
+| localhost | root             |\
++-----------+------------------+\
+5 rows in set (0.00 sec)\
+\
+mysql> create database UNI;\
+Query OK, 1 row affected (0.01 sec)\
+\
+mysql> use UNI;\
+Database changed\
+mysql> CREATE TABLE PROFESSOR (\
+    ->   `ID` int AUTO_INCREMENT,\
+    ->   `NAME` varchar(60) DEFAULT NULL,\
+    ->   PRIMARY KEY (ID)\
+    -> );\
+Query OK, 0 rows affected (0.02 sec)\
+\
+mysql> CREATE TABLE STUDENT (\
+    ->   `ID` int AUTO_INCREMENT,\
+    ->   `NAME` varchar(60) DEFAULT NULL,\
+    ->   PRIMARY KEY (ID)\
+    -> );\
+Query OK, 0 rows affected (0.01 sec)\
+\
+mysql> show tables;\
++---------------+\
+| Tables_in_UNI |\
++---------------+\
+| PROFESSOR     |\
+| STUDENT       |\
++---------------+\
+2 rows in set (0.00 sec)\
+\
+mysql> INSERT INTO PROFESSOR (NAME) VALUES\
+    ->     ('Graupner'), ('Meyer'), ('Lohmann')\
+    -> ;\
+Query OK, 3 rows affected (0.02 sec)\
+Records: 3  Duplicates: 0  Warnings: 0\
+\
+mysql> INSERT INTO STUDENT (NAME) VALUES\
+    ->     ('Brinkmann, C.'), ('Akyil, B.'), ('Albaryak, K.'), ('Bernier, A.'), ('Blenau, H.'), ('Bui, P.')\
+    -> ;\
+Query OK, 6 rows affected (0.01 sec)\
+Records: 6  Duplicates: 0  Warnings: 0\
+\
+mysql> select * from PROFESSOR;\
++----+----------+\
+| ID | NAME     |\
++----+----------+\
+|  1 | Graupner |\
+|  2 | Meyer    |\
+|  3 | Lohmann  |\
++----+----------+\
+3 rows in set (0.00 sec)\
+\
+mysql> select * from STUDENT;\
++----+---------------+\
+| ID | NAME          |\
++----+---------------+\
+|  1 | Brinkmann, C. |\
+|  2 | Akyil, B.     |\
+|  3 | Albaryak, K.  |\
+|  4 | Bernier, A.   |\
+|  5 | Blenau, H.    |\
+|  6 | Bui, P.       |\
++----+---------------+\
+6 rows in set (0.00 sec)\
+\
+mysql> shutdown;\
+Query OK, 0 rows affected (0.00 sec)\
+\
+mysql> 
+\f1\b \cf3 \cb2 %
+\f0\b0 \cf2 \cb1                                                                         shoaiburrehmankhan@Mac ~ % \
+}
